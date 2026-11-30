@@ -1,0 +1,23 @@
+{
+  "skill_name": "openclaw-docs",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "how do i hook up a telegram bot to openclaw? i already have the gateway running on my mac mini",
+      "expected_output": "Step-by-step Telegram setup (create bot token via BotFather, configure the channel, approve first DM) taken from docs.openclaw.ai/channels/telegram/setup, with source links.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I set up an openclaw automation to post a daily summary at 9am but it never runs. What should I check?",
+      "expected_output": "Troubleshooting steps drawn from the automation troubleshooting page (command ladder, checks for jobs that don't fire or don't deliver), with exact CLI commands and source links.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "What's the difference between internal hooks and plugin hooks in OpenClaw, and which one should I use to log every /reset command?",
+      "expected_output": "Explains internal hooks (HOOK.md + handler, Gateway events like /new, /reset) vs plugin hooks (api.on, typed lifecycle contracts), recommends internal hooks for logging /reset, cites /automation/hooks.",
+      "files": []
+    }
+  ]
+}

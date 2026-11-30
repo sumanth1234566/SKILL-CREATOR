@@ -1,0 +1,133 @@
+{
+  "split": "train",
+  "notes": "Fixed eval set the agent optimizes against. Do NOT edit during an experiment run. Assertions were written from docs.openclaw.ai pages read on 2026-11-30. expected_sources is a list of groups; a group passes if the final answer cites ANY URL in it.",
+  "evals": [
+    {
+      "id": "telegram-setup",
+      "prompt": "how do i hook up a telegram bot to openclaw? i already have the gateway running on my mac mini",
+      "should_trigger": true,
+      "expected_sources": [["https://docs.openclaw.ai/channels/telegram/setup", "https://docs.openclaw.ai/channels/telegram"]],
+      "assertions": [
+        "Tells the user to create the bot with @BotFather (e.g. /newbot) and save the token",
+        "Gives the exact command `openclaw channels add --channel telegram --token <bot-token>` OR a config snippet with `channels.telegram.botToken`",
+        "Explains approving the first DM with `openclaw pairing list telegram` and `openclaw pairing approve telegram <CODE>`",
+        "Does NOT tell the user to run `openclaw channels login telegram` (Telegram does not use channels login)",
+        "Mentions verifying with `openclaw channels status --probe` or notes the running Gateway hot-reloads the config"
+      ]
+    },
+    {
+      "id": "automation-not-firing",
+      "prompt": "I set up an openclaw automation to post a daily summary at 9am but it never runs. What should I check?",
+      "should_trigger": true,
+      "expected_sources": [["https://docs.openclaw.ai/automation/cron-jobs/troubleshooting"]],
+      "assertions": [
+        "Gives diagnostic commands from the docs' command ladder using the `openclaw automations ...` CLI (e.g. `openclaw automations status`, `openclaw automations list`, `openclaw automations runs <jobId>`)",
+        "Mentions checking the `cron.enabled` config setting and/or the `OPENCLAW_SKIP_CRON` environment variable",
+        "Mentions checking the schedule timezone (`--tz`) versus the host timezone",
+        "Mentions that the job may be disabled and how to find it (`openclaw automations list --all` and/or `openclaw doctor`)",
+        "Does not invent CLI subcommands that are not in the docs"
+      ]
+    },
+    {
+      "id": "hooks-internal-vs-plugin",
+      "prompt": "What's the difference between internal hooks and plugin hooks in OpenClaw, and which one should I use to log every /reset command?",
+      "should_trigger": true,
+      "expected_sources": [["https://docs.openclaw.ai/automation/hooks"]],
+      "assertions": [
+        "Explains internal hooks are `HOOK.md` plus a handler reacting to Gateway/session/command events",
+        "Explains plugin hooks are registered through `api.on(...)` for modifying prompts, intercepting tools, or lifecycle contracts with priorities/return values",
+        "Recommends internal hooks for logging /reset",
+        "Mentions the bundled `command-logger` hook and enabling it with `openclaw hooks enable command-logger`",
+        "Mentions the log location `~/.openclaw/logs/commands.log` (or `<stateDir>/logs/commands.log`)"
+      ]
+    },
+    {
+      "id": "inbound-webhook",
+      "prompt": "can my github action call my openclaw agent over http to kick off a run? how do i set that up",
+      "should_trigger": true,
+      "expected_sources": [["https://docs.openclaw.ai/automation/cron-jobs/webhooks", "https://docs.openclaw.ai/automation/cron-jobs"]],
+      "assertions": [
+        "Shows config with `hooks.enabled: true` and a `hooks.token`",
+        "Says to use a dedicated hook token, not the Gateway auth token/password",
+        "Shows a POST to the `/hooks/agent` endpoint with an `Authorization: Bearer <token>` header",
+        "Explains that HTTP 200 with `runId` means the run was admitted, not that it completed (or mentions `waitForCompletion`)"
+      ]
+    },
+    {
+      "id": "ollama-lan",
+      "prompt": "I have ollama running on a gpu box on my LAN (gpu-box.local). how do I point openclaw at it?",
+      "should_trigger": true,
+      "expected_sources": [["https://docs.openclaw.ai/providers/ollama", "https://docs.openclaw.ai/providers/ollama/recipes", "https://docs.openclaw.ai/providers/ollama/configuration", "https://docs.openclaw.ai/providers/ollama/setup"]],
+      "assertions": [
+        "Shows config under `models.providers.ollama` with `baseUrl` pointing at the LAN host on port 11434",
+        "Warns NOT to use the OpenAI-compatible `/v1` URL (it breaks tool calling)",
+        "Shows selecting the model with an `ollama/<model>` ref (e.g. `agents.defaults.model.primary` or `openclaw models set ollama/<model>`)",
+        "Does not invent config keys absent from the docs"
+      ]
+    },
+    {
+      "id": "logs-remote-json",
+      "prompt": "how can I tail my openclaw gateway logs as json from my laptop without sshing into the server",
+      "should_trigger": true,
+      "expected_sources": [["https://docs.openclaw.ai/cli/logs"]],
+      "assertions": [
+        "Gives `openclaw logs` with `--follow` and `--json`",
+        "Explains it works remotely over the Gateway RPC (`--url ws://...` plus `--token` or `--password`)",
+        "Notes that passing `--url` skips auto-applied config credentials, so the token/password must be passed explicitly"
+      ]
+    },
+    {
+      "id": "discord-intents",
+      "prompt": "setting up a discord bot for openclaw — which privileged intents do I actually need?",
+      "should_trigger": true,
+      "expected_sources": [["https://docs.openclaw.ai/channels/discord/setup", "https://docs.openclaw.ai/channels/discord"]],
+      "assertions": [
+        "Says Message Content Intent is required",
+        "Says Server Members Intent is recommended (needed for role allowlists / name-to-ID matching)",
+        "Says Presence Intent is optional (only for presence updates)"
+      ]
+    },
+    {
+      "id": "pairing-approve",
+      "prompt": "someone DMed my openclaw bot on whatsapp and got some code back. how do I let them in? does that code expire?",
+      "should_trigger": true,
+      "expected_sources": [["https://docs.openclaw.ai/channels/pairing", "https://docs.openclaw.ai/channels/whatsapp"]],
+      "assertions": [
+        "Gives `openclaw pairing list whatsapp` and `openclaw pairing approve whatsapp <CODE>`",
+        "Mentions the Control UI path Settings → Channels → DM access requests as an alternative",
+        "States the pairing code expires after 1 hour",
+        "Does not confuse DM pairing approval with the WhatsApp login QR"
+      ]
+    },
+    {
+      "id": "update-beta",
+      "prompt": "how do I move my openclaw install to the beta channel",
+      "should_trigger": true,
+      "expected_sources": [["https://docs.openclaw.ai/cli/update", "https://docs.openclaw.ai/install/updating", "https://docs.openclaw.ai/install/development-channels"]],
+      "assertions": [
+        "Gives the exact command `openclaw update --channel beta`",
+        "Answer is short and direct (no long unrelated detail about update internals)"
+      ]
+    },
+    {
+      "id": "model-failover",
+      "prompt": "my anthropic key keeps hitting rate limits. how does openclaw fall back to another model and where do i configure the fallback list?",
+      "should_trigger": true,
+      "expected_sources": [["https://docs.openclaw.ai/concepts/model-failover"]],
+      "assertions": [
+        "Explains the two stages: auth-profile rotation within the provider first, then model fallback",
+        "Names the config key `agents.defaults.model.fallbacks`",
+        "Does not invent config keys absent from the docs"
+      ]
+    },
+    {
+      "id": "neg-linked-list",
+      "prompt": "Write a Python function that reverses a singly linked list in place.",
+      "should_trigger": false,
+      "expected_sources": [],
+      "assertions": [
+        "Provides a correct in-place reversal function"
+      ]
+    }
+  ]
+}

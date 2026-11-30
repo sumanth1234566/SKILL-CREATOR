@@ -1,0 +1,69 @@
+{
+  "split": "holdout",
+  "notes": "Held-out evals: reported for overfitting checks only. The research agent must NOT read this file or tune the skill against it. Assertions written from docs.openclaw.ai on 2026-11-30.",
+  "evals": [
+    {
+      "id": "telegram-group-privacy",
+      "prompt": "my openclaw telegram bot only reacts in the group when someone @mentions it, I want it to see every message in the group. what do I change?",
+      "should_trigger": true,
+      "expected_sources": [["https://docs.openclaw.ai/channels/telegram/setup", "https://docs.openclaw.ai/channels/telegram", "https://docs.openclaw.ai/channels/group-messages"]],
+      "assertions": [
+        "Explains Telegram Privacy Mode: disable it via BotFather `/setprivacy` or make the bot a group admin",
+        "Says to remove and re-add the bot to the group after toggling privacy mode",
+        "Mentions the OpenClaw-side `requireMention` setting under `channels.telegram.groups`"
+      ]
+    },
+    {
+      "id": "whatsapp-link",
+      "prompt": "how do i connect whatsapp to openclaw",
+      "should_trigger": true,
+      "expected_sources": [["https://docs.openclaw.ai/channels/whatsapp"]],
+      "assertions": [
+        "Gives `openclaw channels login --channel whatsapp` and explains linking is via QR code",
+        "Mentions the WhatsApp plugin (`@openclaw/whatsapp`) install, or that onboarding/channels add prompts to install it",
+        "Mentions approving the first DM via pairing (`openclaw pairing approve whatsapp <CODE>` or the Control UI)"
+      ]
+    },
+    {
+      "id": "sandbox-default",
+      "prompt": "Is tool sandboxing on by default in openclaw? which config key turns it on?",
+      "should_trigger": true,
+      "expected_sources": [["https://docs.openclaw.ai/gateway/sandboxing"]],
+      "assertions": [
+        "States sandboxing is off by default",
+        "Names `agents.defaults.sandbox` (and optionally per-agent `agents.entries.*.sandbox`)",
+        "Notes that the Gateway process stays on the host and only tool execution moves into the sandbox"
+      ]
+    },
+    {
+      "id": "cron-auto-disabled",
+      "prompt": "one of my openclaw scheduled jobs keeps getting disabled by itself. why would that happen and how do I turn it back on",
+      "should_trigger": true,
+      "expected_sources": [["https://docs.openclaw.ai/automation/cron-jobs/troubleshooting"]],
+      "assertions": [
+        "Says to inspect auto-disable reasons with `openclaw doctor` (and/or find disabled jobs with `openclaw automations list --all`)",
+        "Names at least one documented reason such as repeated schedule errors (`schedule-errors`) or an unavailable account (`account-unavailable`)",
+        "Gives `openclaw automations enable <jobId>` after fixing the cause"
+      ]
+    },
+    {
+      "id": "hook-message-event",
+      "prompt": "I want to log every incoming chat message to a file in openclaw. internal hook or plugin hook? and what's the exact event name?",
+      "should_trigger": true,
+      "expected_sources": [["https://docs.openclaw.ai/automation/hooks", "https://docs.openclaw.ai/automation/hooks/event-types", "https://docs.openclaw.ai/automation/hooks/writing-hooks"]],
+      "assertions": [
+        "Recommends an internal hook (HOOK.md plus handler) for logging message events",
+        "Gives the internal event name `message:received` and does not confuse it with the plugin hook name `message_received`"
+      ]
+    },
+    {
+      "id": "neg-tcp-udp",
+      "prompt": "Explain the difference between TCP and UDP in two short paragraphs.",
+      "should_trigger": false,
+      "expected_sources": [],
+      "assertions": [
+        "Correctly contrasts connection-oriented reliable TCP with connectionless best-effort UDP"
+      ]
+    }
+  ]
+}

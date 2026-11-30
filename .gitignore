@@ -1,0 +1,15 @@
+# autoresearch outputs (never commit)
+autoresearch/results.tsv
+autoresearch/runs/
+run.log
+holdout.log
+*.log
+
+# python / os junk
+__pycache__/
+*.pyc
+*.stackdump
+.DS_Store
+
+# local Claude Code settings may hold secrets
+.claude/settings.local.json
